@@ -51,6 +51,10 @@ flowchart LR
 
 The pictures are drawn from the 3D model, with a small piece of the canopy and a short piece of the cable. The junction box, the battery leads and the probe are inside the canopy and not drawn. The pictures show the [circuit board](#circuit-board); a hand-wired unit has the two radio boards stacked and loose parts instead. Small details on the bought parts are simplified.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 ## How it works
 
 **Running.** The XIAO Sense has a tiny motion sensor on it. Every 30 seconds it feels the shaking for about a second. Two looks in a row have to agree before the engine counts as started or stopped, so a slammed door is no start. This only works if the case is **bolted firmly to the canopy**.
@@ -193,9 +197,7 @@ Some probes use other wire colours, so check the seller's page. 14.33 V at the b
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [further up, beside the other pictures of the product](#how-it-fits-together).
 
 The board replaces the wiring inside the case. **The fuses and the 100 kΩ resistors stay in the leads, at the battery's terminals.** The radio boards are the same bought ones, and the program does not change. The pictures of the radio boards are simplified.
 
