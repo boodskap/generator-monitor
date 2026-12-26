@@ -1,0 +1,45 @@
+{
+ "model": "model.json", "out": "out",
+ "looks": {"tray": "teal", "mount": "blue", "panel": "solar_panel", "battery": "lipo", "radio": "pcb_black", "lora": "pcb_black", "board": "pcb", "*_plug": "cream", "heat_switch": "cream", "gland": "dark", "cable": "black", "sleeve_*": "steel", "bolt_*": "metal", "canopy": "#c9b458"},
+ "cutaway": {
+  "scene": [{"name": "canopy", "box": [170, 2, 170], "at": [28, 51, -20], "look": "#c9b458"}],
+  "cut": ["base", "hood", "tray", "shade", "spacers", "wire_sleeve", "mount", "panel", "gland"],
+  "plane": {"axis": "y", "at": 0, "remove": "-"},
+  "view": [0.6, -1, 0.35],
+  "labels": {
+   "panel": ["Solar panel", "charges the battery", "l"],
+   "hood": ["Printed hood", "sheds rain", "l"],
+   "board": ["Circuit board", "reads battery and probe", "l"],
+   "radio": ["XIAO Sense", "feels the shaking", "r"],
+   "battery": ["LiPo battery", "under the tray", "l"],
+   "mount": ["Printed mount", "bolted on, so it shakes along", "r"],
+   "gland": ["Cable gland", "holds the cable", "l"],
+   "cable": ["Cable", "to the box inside", "l"],
+   "canopy": ["Generator’s canopy", "its cool side, no exhaust near", "r"]
+  }
+ },
+ "exploded": {
+  "view": [0.6, -1, 0.5],
+  "shift": {"bolt_*": [0, -75, 0], "sleeve_*": [0, -50, 0]},
+  "rows": ["panel", "shade", ["spacers", "wire_sleeve"], "hood", ["radio", "lora"], ["battery_plug", "solar_plug", "heat_plug", "cable_plug"], "board", "tray", ["battery", "heat_switch"], "base", ["mount", "sleeve_1", "sleeve_2", "sleeve_3", "sleeve_4", "bolt_1", "bolt_2", "bolt_3", "bolt_4"], "gland", "cable"],
+  "labels": {
+   "panel": ["Solar panel", "5 V, 60 mA, 68 × 37 mm"],
+   "shade": ["Sunshade", "printed"],
+   "spacers": ["Spacers, wire sleeve", "printed, air gap for cooling"],
+   "hood": ["Hood", "printed"],
+   "radio": ["XIAO nRF52840 Sense", "runs the program", "r"],
+   "lora": ["LoRa radio", "Wio-SX1262", "l"],
+   "cable_plug": ["Cable socket", "JST XH, 4 pins", "l"],
+   "board": ["Circuit board", "hardware/pcb", "r"],
+   "tray": ["Tray", "printed"],
+   "battery": ["LiPo battery", "500 mAh, protected"],
+   "heat_switch": ["Heat switch", "KSD9700, 40 °C, N/C"],
+   "base": ["Base", "printed"],
+   "mount": ["Canopy mount", "printed"],
+   "sleeve_2": ["Steel sleeves", "10 mm long, 4 of them", "r"],
+   "bolt_3": ["M5 × 25 bolts", "with 15 mm washers", "r"],
+   "gland": ["Cable gland", "PG9, with its nut"],
+   "cable": ["Cable", "4 cores, 2 m"]
+  }
+ }
+}

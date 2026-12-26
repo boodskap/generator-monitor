@@ -1,0 +1,11 @@
+partdown 3
+part "Steel sleeve" {
+  bought
+  designation "Stainless steel spacer for M5, 8 mm outside, 5.3 mm inside, 10 mm long"
+  material "304 stainless"
+  color "#a9adb3"
+  param long = 10 mm in 8..14 mm "Length"
+  sketch plan on xy { ring = circle(d: 8 mm) - circle(d: 5.3 mm) }
+  body = extrude(plan, long)
+  frame head = place(body.top, at: [0, 0])
+}

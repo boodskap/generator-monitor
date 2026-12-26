@@ -1,0 +1,68 @@
+// Settings built into the generator monitor. The parts marked SAME must match the receiver's config.h.
+// The same program goes on every sensor: what differs from generator to generator (the link, the LoRaWAN
+// keys and so on) is set over USB or by radio, and kept on the sensor.
+#pragma once
+#include <stdint.h>
+
+#include "sensor_link.h"
+
+// SAME: change these 16 numbers to your own before you use the units. The ones here are public,
+// so anybody could pose as your sensor or your receiver with them.
+constexpr uint8_t LINK_KEY[16] = {0x31, 0x9C, 0x47, 0xE0, 0x5B, 0x12, 0xAA, 0x6D,
+                                  0x84, 0x3F, 0xC1, 0x70, 0x2E, 0xD9, 0x56, 0x0B};
+// SAME: radio settings for the home receiver, inside India's licence-exempt 865-868 MHz band.
+constexpr uint32_t LORA_HZ = 865402500;
+constexpr uint32_t LORA_BANDWIDTH_HZ = 125000;
+constexpr uint8_t LORA_SPREADING = 9;
+constexpr uint8_t LORA_CODING = 7;
+constexpr uint8_t LORA_SYNC = 0x12;
+constexpr uint16_t LORA_PREAMBLE = 12;
+
+constexpr uint32_t ANSWER_WAIT_MS = 1200;  // how long to listen for the receiver's answer
+
+constexpr int8_t POWER_START_DBM = 14;
+constexpr int8_t POWER_MIN_DBM = 2;
+constexpr int8_t POWER_MAX_DBM = 20;
+
+// LoRaWAN region: IN865, EU868, US915, AU915, AS923, AS923_2, AS923_3, AS923_4, KR920 or CN470.
+// US915 and AU915 usually need sub-band 2, CN470 sub-band 1, the others 0.
+#define LORAWAN_REGION IN865
+constexpr uint8_t LORAWAN_SUB_BAND = 0;
+constexpr uint8_t LORAWAN_PORT = 1;
+// The Things Network allows 30 s of sending a day, which is 1250 ms an hour.
+constexpr uint32_t LORAWAN_AIRTIME_MS_PER_HOUR = 1250;
+
+// What this product is, and its settings with their first values. They can be changed on the
+// receiver's web page, from the LoRaWAN gateway and over USB. Codes are in sensor_link.h.
+constexpr sensorlink::ProductCode PRODUCT = sensorlink::kGeneratorProduct;
+constexpr const char* PRODUCT_NAME = "Generator";
+static const sensorlink::Item PRODUCT_SETTINGS[] = {
+    {sensorlink::kPeriodS, 900},        // a report every 15 minutes, and early when something changes
+    {sensorlink::kSensitivity, 7},      // 1 to 10: how gentle a shaking counts as running, see runningAbove()
+    {sensorlink::kLowMv, 12200},        // starter battery at rest, for 12 V. A 24 V set is halved first
+    {sensorlink::kAlarmDelayMin, 10},   // low, or not charged, for this long before it warns
+    {sensorlink::kHighC, 95},           // the engine's surface where the probe sits
+    {sensorlink::kServiceHours, 250},   // the next service is due when the hours reach this
+    {sensorlink::kOffset, 0},           // whole hours that were on the generator before
+    {sensorlink::kScale, 1000},         // corrects the voltage, set once against a meter: see the README
+};
+
+// Limits that are not settings, all for a 12 V battery
+constexpr int32_t CHARGING_MV = 13000;    // a running engine should lift it above this. 0 for no warning
+constexpr int32_t OVERCHARGE_MV = 15500;  // above this for ten minutes, the charger's control has failed
+
+// Warmth inside this case, from the radio chip. The lithium cell must not be used above 60 °C.
+constexpr float CASE_HOT_C = 60;
+
+// The divider: 100 k in each battery lead, at the battery, and 15 k across the unit's input
+constexpr uint32_t LEADS_OHM = 2 * 100000UL;
+constexpr uint32_t INPUT_OHM = 15000;
+
+constexpr uint32_t LOOK_EVERY_MS = 30000;        // how often it feels whether the engine runs, for a second
+constexpr uint32_t SAMPLE_EVERY_MS = 60000;      // how often the battery and the probe are read
+constexpr uint32_t SAVE_EVERY_MS = 30 * 60000UL; // while it runs, keep the hours this often
+
+// Battery limits for the monitor's own 3.7 V lithium cell
+constexpr uint16_t BATTERY_SAVE_MV = 3550;    // below this, report hourly
+constexpr uint16_t BATTERY_STOP_MV = 3300;    // below this, stop measuring and wait for sun
+constexpr uint16_t BATTERY_SAVE_PERIOD_S = 3600;

@@ -1,0 +1,24 @@
+partdown 3
+part "M5 bolt and washers" {
+  bought
+  designation "ISO 4762 M5 x 25 hex socket bolt, A2-70, with two 15 mm washers (ISO 7093 / DIN 9021) and a lock nut"
+  material "304 stainless"
+  color "#b9bdc3"
+  param long = 25 mm in 20..40 mm "Length"
+  param grip = 12 mm in 10..18 mm "Sleeve and canopy sheet together"
+  // Washer under the head, on the steel sleeve
+  sketch washer_plan on xy { ring = circle(d: 15 mm) }
+  washer = extrude(washer_plan, 1.2 mm)
+  sketch head_plan on washer.top { head = circle(d: 8.5 mm) }
+  head = extrude(head_plan, 5 mm)
+  sketch key_plan on head.top { key = ngon(6, across: 4 mm) }
+  key = cut(key_plan, depth: 2.5 mm)
+  sketch shank_plan on washer.bottom { shank = circle(d: 5 mm) }
+  shank = extrude(shank_plan, long)
+  // Washer and lock nut inside the canopy
+  sketch far_plan on xy(-grip) { far = circle(d: 15 mm) }
+  far_washer = extrude(far_plan, 1.2 mm, down: true)
+  sketch nut_plan on xy(-grip - 1.2 mm) { nut = ngon(6, across: 8 mm) }
+  nut = extrude(nut_plan, 5 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
